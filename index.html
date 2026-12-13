@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100f16">
+<title>For You, Mamma ♡</title>
+<style>
+:root{
+  --bg:#100f16;--panel:#191721;--panel2:#211c28;--pink:#e7b8c8;
+  --pink2:#c98fa7;--white:#f5eef1;--muted:#b9aeb6;--line:rgba(231,184,200,.18);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--white);font-family:Georgia,"Times New Roman",serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:
+ radial-gradient(ellipse at 12% 10%,rgba(201,143,167,.13),transparent 35%),
+ radial-gradient(ellipse at 90% 70%,rgba(140,125,168,.10),transparent 35%),
+ linear-gradient(145deg,#100f16,#15121c 55%,#100f16)}
+a{color:inherit}
+button{font:inherit}
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--pink2);z-index:20}
+nav{position:fixed;top:0;left:0;right:0;z-index:15;display:flex;justify-content:space-between;align-items:center;padding:17px 6vw;background:rgba(16,15,22,.78);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.05)}
+.brand{font:11px Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--pink)}
+.navtag{font:10px Arial,sans-serif;letter-spacing:.15em;color:var(--muted);text-transform:uppercase}
+section{padding:105px 22px;position:relative}
+.wrap{width:min(900px,100%);margin:auto}
+.hero{min-height:100svh;display:grid;place-items:center;text-align:center;padding-top:115px}
+.kicker,.eyebrow{font:10px Arial,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--pink2)}
+.hero .ornament{font-size:28px;letter-spacing:.4em;margin:28px 0;color:var(--pink)}
+h1{font-size:clamp(46px,12.5vw,118px);line-height:1.02;font-weight:400;letter-spacing:.07em;text-transform:uppercase;margin:20px 0}
+h1 em{color:var(--pink);font-weight:400;font-style:normal;letter-spacing:.09em}
+.hero p{max-width:560px;margin:24px auto;color:var(--muted);font-size:17px;line-height:1.8}
+.pill{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:11px 17px;margin-top:18px;color:#e7cad4;font:10px Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase}
+.scroll{display:block;margin-top:55px;color:#887c85;font:10px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase}
+h2{font-size:clamp(34px,6vw,58px);font-weight:400;letter-spacing:-.035em;margin:13px 0 22px}
+h2 em{color:var(--pink);font-weight:400}
+h2.caps{text-transform:uppercase;letter-spacing:.1em;font-size:clamp(28px,5.2vw,50px);line-height:1.2}
+h2.caps em{font-style:normal;letter-spacing:.12em}
+.sc{font-variant:small-caps;letter-spacing:.08em}
+.shout{display:block;text-transform:uppercase;color:#f0c5d2;font-size:clamp(20px,4.6vw,32px);line-height:1.35;letter-spacing:.05em;margin:4px 0 6px;word-break:break-word}
+.copy p.cl{color:#f0c5d2;letter-spacing:.035em;line-height:1.7;font-size:16.5px}
+.k{color:#f0c5d2;letter-spacing:.03em}
+.shout.sm{font-size:clamp(17px,3.6vw,24px)}
+.lead{color:#d7cbd1;font-size:18px;line-height:1.85;max-width:720px}
+.copy{color:#c9bdc4;font-size:16px;line-height:1.95;max-width:720px}
+.copy p{margin:0 0 19px}
+.callout{font-variant:small-caps;letter-spacing:.03em}
+.center{text-align:center}
+.center .copy,.center .lead{margin-left:auto;margin-right:auto}
+.card{background:linear-gradient(145deg,rgba(35,30,42,.92),rgba(24,22,31,.94));border:1px solid var(--line);border-radius:22px;padding:clamp(24px,5vw,44px);box-shadow:0 24px 70px rgba(0,0,0,.18)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin-top:32px}
+.mini{padding:23px;border:1px solid var(--line);border-radius:17px;background:rgba(255,255,255,.025)}
+.mini .icon{font-size:22px;margin-bottom:14px}
+.mini h3{font-size:20px;font-weight:400;color:#f0d5de;margin:0 0 9px}
+.mini p{font-size:14px;line-height:1.8;color:var(--muted);margin:0}
+.date-list{margin-top:30px;display:grid;gap:10px}
+.date-row{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 19px;border:1px solid var(--line);border-radius:13px;background:rgba(255,255,255,.025)}
+.date-row .name{font-size:19px;font-variant:small-caps;letter-spacing:.08em}
+.date-row .date{font:11px Arial,sans-serif;letter-spacing:.12em;color:var(--pink);text-align:right}
+.date-row.maths{background:rgba(201,143,167,.12);border-color:rgba(231,184,200,.42)}
+.note{font-size:12px;color:#8f838c;line-height:1.7;margin-top:15px}
+.divider{width:42px;height:1px;background:var(--pink2);margin:27px 0}
+.center .divider{margin:27px auto}
+.callout{font-size:clamp(24px,4vw,38px);line-height:1.35;color:#f0dce3;font-style:italic}
+.big-emoji{font-size:30px;letter-spacing:.25em;margin-bottom:20px}
+.btn{border:1px solid rgba(231,184,200,.42);border-radius:99px;padding:14px 22px;background:rgba(201,143,167,.10);color:#f4e8ed;font:10px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;transition:.25s}
+.btn:hover{background:rgba(201,143,167,.22);transform:translateY(-2px)}
+.hidden-note{max-height:0;opacity:0;overflow:hidden;transition:max-height .7s ease,opacity .5s ease,margin .5s ease}
+.hidden-note.open{max-height:2800px;opacity:1;margin-top:25px}
+.angry{background:linear-gradient(145deg,rgba(46,30,40,.96),rgba(25,22,31,.96));border-color:rgba(222,153,176,.3)}
+.angrytext p{margin:0 0 12px}
+.angrytext p.loud{color:#f0c5d2;font-size:17px;letter-spacing:.035em;line-height:1.6}
+.angrytext p.signoff{margin-top:26px;margin-bottom:4px;font-style:italic}
+.angrytext p.sig2{margin-top:0;color:var(--pink)}
+.stamp{display:inline-block;border:1px solid #d99db3;color:#e7b8c8;padding:8px 12px;transform:rotate(-4deg);font:10px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;margin:8px 0 22px}
+.footer{text-align:center;padding:75px 20px 55px;color:#8c818a;font:10px Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase}
+.footer .sign{display:block;font:italic 26px Georgia,serif;letter-spacing:0;color:var(--pink);margin-top:17px}
+.fade{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s ease}
+.fade.visible{opacity:1;transform:none}
+.float{position:absolute;color:rgba(231,184,200,.25);font-size:18px;animation:drift 7s ease-in-out infinite}
+.float.one{top:22%;left:9%}.float.two{right:10%;bottom:20%;animation-delay:2s}
+@keyframes drift{0%,100%{transform:translateY(0)}50%{transform:translateY(-13px)}}
+
+.breathe-card{margin-top:30px;text-align:center}
+.orb{width:120px;height:120px;border-radius:50%;margin:26px auto 16px;background:radial-gradient(circle at 35% 30%,rgba(245,238,241,.55),rgba(201,143,167,.45) 55%,rgba(201,143,167,.12));box-shadow:0 0 50px rgba(201,143,167,.35);animation:breathe 10s ease-in-out infinite}
+.breathe-text{font-size:20px;font-style:italic;color:#f0d5de;min-height:30px}
+@keyframes breathe{0%,100%{transform:scale(.7)}40%{transform:scale(1.15)}}
+#player{position:fixed;right:18px;bottom:18px;z-index:30;display:flex;align-items:center;gap:12px;padding:9px 16px 9px 9px;border-radius:99px;background:rgba(25,23,33,.88);backdrop-filter:blur(14px);border:1px solid rgba(231,184,200,.3);box-shadow:0 10px 40px rgba(0,0,0,.35);color:var(--white)}
+#playBtn{width:42px;height:42px;border-radius:50%;border:0;background:var(--pink2);color:#1a141b;font-size:16px;cursor:pointer;display:grid;place-items:center;transition:.25s}
+#playBtn:hover{background:var(--pink);transform:scale(1.06)}
+#player .meta{font:10px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;line-height:1.5}
+#player .meta b{display:block;font-weight:400;color:var(--pink)}
+#player .meta span{color:var(--muted)}
+#player.playing .eq{opacity:1}
+.eq{display:inline-flex;gap:2px;align-items:flex-end;height:10px;margin-left:6px;opacity:.3}
+.eq i{width:2px;background:var(--pink);height:4px}
+#player.playing .eq i{animation:eq .8s ease-in-out infinite}
+#player.playing .eq i:nth-child(2){animation-delay:.2s}#player.playing .eq i:nth-child(3){animation-delay:.4s}
+@keyframes eq{0%,100%{height:3px}50%{height:10px}}
+@media(max-width:620px){#player{right:12px;bottom:12px}#player .meta span{display:none}}
+@media(max-width:620px){section{padding:82px 19px}.grid{grid-template-columns:1fr}.date-row{padding:15px}.date-row .name{font-size:15px}.hero p{font-size:15px}nav{padding:15px 20px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<nav><div class="brand">A note for you</div><div class="navtag">Made for you ♡</div></nav>
+
+<section class="hero">
+  <span class="float one">✧</span><span class="float two">♡</span>
+  <div class="wrap fade visible">
+    <div class="kicker">For my favourite girl</div>
+    <div class="ornament">🩷　⭐　🦢</div>
+    <h1>You've got<br><em>this.</em></h1>
+    <p>Ek chhoti si website, bohot saara pyaar, aur tumhare exams ke liye dher saari good wishes. 🫶🏻</p>
+    <div class="pill">Maths pre-boards · 14 December 2026</div>
+    <span class="scroll">Scroll slowly · there's more ↓</span>
+  </div>
+</section>
+
+<section>
+ <div class="wrap fade">
+  <div class="eyebrow">01 · first things first</div>
+  <h2>Hey, <em>my girl.</em></h2>
+  <div class="copy">
+    <p><span class="shout">HEEEYYYYY MY GIRLLLLL 🩷🎀</span></p>
+    <p class="cl">ACHHAAAA SUNOOOOOO!!</p>
+    <p class="cl">FIRST OF ALLLLLL, A VERY VERY VERY BIGGGG GOOD LUCKKKK FOR YOUR MATHS PRE-BOARDS!!!! 😭🫶🏻</p>
+    <p class="cl">I KNOWWWWW KI MATHS HAI, AND I KNOW KI KABHI KABHI YE SUBJECT KITNA DIMAAG KHAA SAKTA HAI. EK QUESTION SOLVE KARO TOH DOOSRA AA JAATA HAI, EK FORMULA YAAD KARO TOH DOOSRA BHOOOL JAATE HAIN 😭🙏🏻</p>
+    <p class="cl">BUTTTT LISTENNNN, I WANT YOU TO GO INTO THAT EXAM HALL WITH A CALM MIND AND A LITTLE BIT OF CONFIDENCE IN YOURSELF.</p>
+    <p><span class="shout">YOU'VE GOT THISSSS.</span></p>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap fade">
+  <div class="eyebrow">02 · from your Apple Pie</div>
+  <h2>A little reminder<br><em>from your bachha.</em></h2>
+  <div class="card">
+   <div class="big-emoji">🍎 🩷 🫶🏻</div>
+   <div class="copy">
+    <p class="cl">ACHHAAAA, AB MERI BAAT DHYAAN SE SUNNNA.</p>
+    <p>I don't want you to put unnecessary pressure on yourself. Ek exam hai, and yes, it's important, but please apne aap ko itna stress mat dena ki you forget to take care of yourself.</p>
+    <p>Jo padha hai, usko confidently attempt karna. Agar koi question difficult lage toh uske wajah se baaki paper ka mood kharab <span class="k">MAT KARNA</span> 😭</p>
+    <p>Take your time, read everything properly, and trust yourself.</p>
+    <p>And <span class="k">PLEASEEEE</span>, don't start doubting yourself just because one question doesn't make sense.</p>
+    <p><span class="shout sm">YOU ARE MORE THAN ONE EXAM PAPER. 🩷</span></p>
+    <p class="cl">YOU KNOW WHAT? 🥹</p>
+    <p>I genuinely hope you get the kind of paper you've prepared for.</p>
+    <p>I hope the formulas come back to you at the right time, the questions make sense, and you get to attempt everything with a peaceful mind.</p>
+    <p>I hope you walk out of that examination hall feeling relieved, happy and proud of yourself.</p>
+    <p>And even if something doesn't go exactly as planned, <span class="k">PLEASE</span> remember that one exam cannot define your abilities.</p>
+    <p>Your efforts matter. Your hard work matters. <span class="k">AND YOU MATTER MORE THAN ANY RESULT.</span></p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap fade">
+  <div class="eyebrow">03 · your exam dates</div>
+  <h2 class="caps">One exam at a <em>time.</em></h2>
+  <p class="lead">Maths comes first, but my good wishes are with you for every paper after it too. 🩷</p>
+  <div class="date-list">
+   <div class="date-row maths"><span class="name">Maths</span><span class="date">14 DEC 2026</span></div>
+   <div class="date-row"><span class="name">English</span><span class="date">15 DEC 2026</span></div>
+   <div class="date-row"><span class="name">Science</span><span class="date">16 DEC 2026</span></div>
+   <div class="date-row"><span class="name">Hindi</span><span class="date">17 DEC 2026</span></div>
+   <div class="date-row"><span class="name">IT</span><span class="date">18 DEC 2026</span></div>
+   <div class="date-row"><span class="name">Social Science</span><span class="date">19 DEC 2026</span></div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap fade">
+  <div class="eyebrow">04 · for all the papers ahead</div>
+  <h2>And for your <em>other exams...</em></h2>
+  <div class="copy">
+   <p>This isn't just a Maths good-luck note. I'm wishing you the best for all your upcoming exams too. 🩷</p>
+   <p>English ho, Science ho, Hindi, IT ya SST—har paper ke liye meri taraf se bohot saari good wishes. I hope you feel prepared, I hope the questions are familiar, I hope you remember everything you've studied, and I hope your hard work pays off.</p>
+   <p>Ek exam khatam ho jaaye toh uske baare mein overthink karte rehne ke bajaye thoda rest karna and then move on to the next one. Jo ho gaya, usko baar baar dimaag mein replay karke khud ko pareshan mat karna. Next paper gets a fresh start, okay?</p>
+   <p><span class="sc">And please khaana, paani aur sleep ko completely ignore mat kar dena.</span> You need your brain working, madam.</p>
+   <p>I hope you finish this whole pre-board season feeling lighter, more confident, and proud of how much effort you put in. All the best for every single one of them. 🦢✨</p>
+   <p><span class="shout sm">All the besttttt for every single paperrrrr!!!</span></p>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap fade center">
+  <div class="eyebrow">05 · a little thing I wanted to say</div>
+  <div class="divider"></div>
+  <div class="callout">“I hope you see yourself the way the people who care about you see you.”</div>
+  <div class="divider"></div>
+  <div class="copy">
+    <p><span class="shout sm">A LITTLE PYAAR FROM YOUR BACHHA 🫂</span></p>
+    <p class="cl">ACHHAAA AB THODI SI MERI BAATEIN BHI SUNLOOO.</p>
+    <p>I just wanted to make something for you because I wanted you to have a little reminder that someone is genuinely rooting for you.</p>
+    <p>Your Apple Pie is wishing you <span class="k">ALL THE LUCK IN THE WORLD</span> 😭🩷</p>
+    <p>I hope you smile a little while reading this. I hope it makes your day a tiny bit better.</p>
+    <p>And I hope you remember that you don't have to be perfect. You just have to give your honest effort.</p>
+    <p>I'm proud of you for trying, for preparing, and for showing up even when things get difficult.</p>
+  </div>
+  <div class="big-emoji">🥹 🩷 🎀</div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap fade">
+  <div class="eyebrow">06 · a quiet thought</div>
+  <h2>You must be <em>tired, too.</em></h2>
+  <div class="copy">
+   <p>Between the revision, the pressure, the late nights and the constant "one more chapter," I know you must be tired too. Not just in the body, but in the mind.</p>
+   <p>You don't have to pretend you aren't. Being tired doesn't mean you're falling behind. It means you've been carrying something, and you've kept carrying it anyway. That deserves respect, especially from you.</p>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap fade">
+  <div class="eyebrow">07 · a little comfort</div>
+  <h2>A little <em>comfort</em> for you.</h2>
+  <p class="lead">Not advice. Just a few things worth remembering when everything feels heavy.</p>
+  <div class="grid">
+   <div class="mini"><div class="icon">🌙</div><h3>Rest is part of the work</h3><p>A tired mind remembers less, not more. Closing the book for the night is not giving up. It's preparing for tomorrow.</p></div>
+   <div class="mini"><div class="icon">🪞</div><h3>You are not your marks</h3><p>A paper measures one day of effort under pressure. It cannot measure your intelligence, your character or your worth.</p></div>
+   <div class="mini"><div class="icon">🌿</div><h3>Let the past paper go</h3><p>What's written can't be rewritten. Take what it taught you, leave the rest behind, and give the next paper a clean start.</p></div>
+   <div class="mini"><div class="icon">🤍</div><h3>Be as kind as you'd be to a friend</h3><p>If someone you loved were in your place, you'd speak gently. You are allowed to speak to yourself the same way.</p></div>
+  </div>
+  <div class="card breathe-card">
+   <div class="eyebrow">Take one minute</div>
+   <div class="orb" id="orb"></div>
+   <div class="breathe-text" id="breatheText">Breathe in</div>
+   <p class="note" style="margin-top:6px">In for four, out for six. Repeat a few times, and let your shoulders drop.</p>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap fade">
+  <div class="eyebrow">08 · a formal complaint</div>
+  <div class="card angry">
+   <div class="stamp">Complaint filed · not withdrawn</div>
+   <div class="copy angrytext">
+    <p class="loud">EXCUSE ME????? HELLO????? 😾</p>
+    <p class="loud">ACHHAAAAA TOH MADAM BUSYYYY THIIIIII????</p>
+    <p class="loud">WOWWWWWWW. VERY NICE. BOHOT BADHIYAAAA. 😭🙏🏻</p>
+    <p>Aaj toh aapka bachha idhar messages bhej raha tha aur aap bas aake react karke chali jaa rahi thiiii????</p>
+    <p class="loud">MATLAB HELLOOOOOO???? EK DO MINUTE BAAT KARNE KA TIME NAHI THA???? 😭</p>
+    <p class="loud">AND BEFORE YOU SAY ANYTHINGGGG, YESSSS, I KNOW YOU WERE BUSY. I KNOWWWWW.</p>
+    <p class="loud">MAIN BHI BUSY THA YAARRRR.</p>
+    <p class="loud">BUTTTTTTTTT.</p>
+    <p class="loud">MAIN BEECH BEECH MEIN AATA THA DEKHNE KI AAPKA KOI MESSAGE AAYA YA NAHI. 😭</p>
+    <p class="loud">AND THEN I'D SEE NOTHINGGGG.</p>
+    <p class="loud">JUST ME AND MY TWO MESSAGES SITTING THERE. 💀</p>
+    <p class="loud">I'M ANGRYYYYYYYY.</p>
+    <p class="loud">VERY ANGRYYYY.</p>
+    <p class="loud">ABSOLUTELY FURIOUS.</p>
+    <p class="loud">I SHALL NOW FILE A FORMAL COMPLAINT AGAINST YOUUUUU. 😾</p>
+    <p>...okay never mind.</p>
+    <p class="loud">HOW AM I EVEN SUPPOSED TO STAY ANGRY WITH YOU???? 😭🩷</p>
+    <p class="loud">BUT STILL. MERI NARAAZGI REGISTER KI JAAYE.</p>
+    <p class="loud">AND YOU KNOW WHAT ELSE???? 😭</p>
+    <p class="loud">AAPKO PATA HAI MERA AAJ KA DIN KAISA THA?????</p>
+    <p class="loud">MERE PAPAAA NE AAJ MUJHSE PURE MISTRI WALE KAAM KARVAAYE HAIN YAARRRR.</p>
+    <p class="loud">CEMENT UTHVAAYA.</p>
+    <p class="loud">PATTHAR UTHVAAYE.</p>
+    <p class="loud">AUR PHIRRRRRR.</p>
+    <p class="loud">PURE GHAR KE SAFE AUR ALMIRA TAK UTHVA DIYEEEE. 😭🙏🏻</p>
+    <p class="loud">MATLAB MAIN BETA HOON YA CONSTRUCTION COMPANY KA EMPLOYEE?????</p>
+    <p class="loud">MERE HAATHON PE NEEL PADH GAYE HAIN YAARRRR.</p>
+    <p class="loud">I'M SOOOOO TIRED.</p>
+    <p class="loud">MERI BODY KO AB CHHUTTI CHAHIYE. MERA BACHHA PAN WAPAS KARO KOI. 😭</p>
+    <p class="loud">AND ON TOP OF ALL THISSSS, I WAS STILL COMING ONLINE TO CHECK IF YOU HAD MESSAGED ME.</p>
+    <p class="loud">SEE?????</p>
+    <p class="loud">SUCH A TRAGIC LIFE I HAVE. 😔</p>
+    <p class="loud">BUT OKAYYYYY, COME HERE. 🫂</p>
+    <p>Jokes aside, I know you had your own things to do today.</p>
+    <p>I'm not actually angry with you, silly.</p>
+    <p>I just missed talking to you, that's all.</p>
+    <p>And maybe your bachha wanted a little attention today. THODA SA HI. NOT THAT MUCH. (LIES.) 😭</p>
+    <p>I hope your day wasn't too tiring either, and I hope you're doing okay.</p>
+    <p>Also, please don't forget that your bachha is currently in need of some serious rest and affection.</p>
+    <p class="loud">AUR HAANNNN.</p>
+    <p class="loud">YOU STILL OWE ME SOME ATTENTION, MADAM.</p>
+    <p class="loud">COMPLAINT NOT WITHDRAWN. 😾</p>
+    <p class="signoff">Signed,</p>
+    <p class="signoff sig2">Your extremely tired, slightly dramatic, definitely-not-angry Apple Pie. 🍎⭐</p>
+    <p>P.S. I still love you. Unfortunately, my anger has very little survival time when it comes to you. 😭🩷</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="wrap fade center">
+  <div class="eyebrow">09 · one last note</div>
+  <h2 class="caps">Before you <em>go.</em></h2>
+  <div class="copy">
+   <p>I hope your day goes well, your exams go smoothly, and you take care of yourself along the way. You deserve some peace between all the studying and exam stress.</p>
+   <p>Whenever you get a break, remember someone is sending you a lot of good luck and affection.</p>
+  </div>
+  <button class="btn" id="reveal">Open your last little note ⭐</button>
+  <div class="hidden-note card" id="lastNote">
+   <div class="big-emoji">🩷 🫶🏻 ⭐</div>
+   <div class="copy">
+    <p><span class="shout sm">ONE LAST THINGGGG ⭐</span></p>
+    <p class="cl">GO AND DO YOUR BESTTTTT.</p>
+    <p class="sc">Don't panic.<br>Don't rush.<br>Don't underestimate yourself.</p>
+    <p>Read the questions carefully, manage your time, and give yourself a fair chance.</p>
+    <p class="cl">AND AFTER THE EXAMMMMM, PLEASE TAKE A BREATHER. YOU DESERVE THAT TOO 😭🎀</p>
+    <p>Sending you the biggest good-luck wishes, lots of affection, and all the positive energy I can possibly fit into this little website.</p>
+    <p><span class="shout sm">ALL THE BESTTTTT, MY CUTIEEEEE.</span></p>
+    <p class="cl">YOUR APPLE PIE IS ROOTING FOR YOUUUU.</p>
+    <p><span class="shout sm">YOU'VE GOT THIS. ALWAYS REMEMBER THAT. 🩷🦢✨</span></p>
+    <p>— Your Apple Pie, your bachha.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<div class="footer">
+  made with care, just for you
+  <span class="sign">Your Apple Pie ♡</span>
+  <div style="margin-top:18px;color:#786d76">🩷　⭐　🦢　✨</div>
+</div>
+<audio id="song" src="Song.mp3" loop preload="auto"></audio>
+<div id="player" aria-label="Music player">
+  <button id="playBtn" aria-label="Play music">▶</button>
+  <div class="meta"><b>Song <span class="eq"><i></i><i></i><i></i></span></b><span id="songStatus">Tap to play</span></div>
+</div>
+<script>
+const bar=document.getElementById('progress');
+function updateProgress(){
+ const max=document.documentElement.scrollHeight-innerHeight;
+ bar.style.width=(max>0?(scrollY/max)*100:0)+'%';
+}
+addEventListener('scroll',updateProgress,{passive:true});updateProgress();
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}});
+},{threshold:.12});
+document.querySelectorAll('.fade:not(.visible)').forEach(el=>observer.observe(el));
+document.getElementById('reveal').addEventListener('click',()=>{
+ const note=document.getElementById('lastNote');
+ note.classList.toggle('open');
+ document.getElementById('reveal').textContent=note.classList.contains('open')?'Close your note':'Open your last little note ⭐';
+});
+
+const song=document.getElementById('song'),playBtn=document.getElementById('playBtn'),player=document.getElementById('player'),statusEl=document.getElementById('songStatus');
+function setState(p){player.classList.toggle('playing',p);playBtn.textContent=p?'❚❚':'▶';playBtn.setAttribute('aria-label',p?'Pause music':'Play music');statusEl.textContent=p?'Now playing':'Tap to play'}
+playBtn.addEventListener('click',()=>{
+ if(song.paused){song.play().then(()=>setState(true)).catch(()=>{statusEl.textContent='Song.mp3 not found'})}
+ else{song.pause();setState(false)}
+});
+song.addEventListener('error',()=>{statusEl.textContent='Song.mp3 not found'});
+song.addEventListener('pause',()=>setState(false));song.addEventListener('play',()=>setState(true));
+const bt=document.getElementById('breatheText');
+(function loop(){bt.textContent='Breathe in';setTimeout(()=>{bt.textContent='Breathe out';setTimeout(loop,6000)},4000)})();
+</script>
+</body>
+</html>
